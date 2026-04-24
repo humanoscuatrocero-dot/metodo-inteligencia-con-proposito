@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Triángulo Potenciador — Inteligencia con Propósito</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --peach:    #E8A87C;
+  --peach-lt: #FAE8D8;
+  --sky:      #7AAEC8;
+  --sky-lt:   #D4E8F5;
+  --lavender: #A898C8;
+  --lav-lt:   #E8E0F5;
+  --gold:     #B8820A;
+  --bordo:    #6B1515;
+  --navy:     #1A2E42;
+  --dark:     #1E1E1E;
+  --mid:      #3A3A3A;
+  --muted:    #555555;
+  --cream:    #FAF7F3;
+  --white:    #ffffff;
+}
+body {
+  font-family:'Montserrat',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+  font-size:16px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+  position:fixed;
+  bottom:28px; right:28px;
+  width:58px; height:58px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  z-index:9999;
+  text-decoration:none;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.whatsapp-float:hover {
+  transform:scale(1.08);
+  box-shadow:0 6px 20px rgba(37,211,102,0.5);
+}
+.whatsapp-float svg { width:32px; height:32px; fill:white; }
+
+/* HERO */
+.hero {
+  position:relative;
+  padding:90px 40px 130px;
+  text-align:center;
+  overflow:hidden;
+  background: linear-gradient(160deg, #D4E8F5 0%, #E8E0F5 40%, #FAE8D8 100%);
+}
+.hero-wave {
+  position:absolute;
+  bottom:-2px; left:0; right:0;
+  height:80px;
+  background:var(--cream);
+  clip-path: ellipse(60% 100% at 50% 100%);
+}
+.hero-eyebrow {
+  font-size:12px; font-weight:600; letter-spacing:3px;
+  text-transform:uppercase; color:var(--bordo);
+  margin-bottom:24px; opacity:0.9;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5.5vw,60px); font-weight:700;
+  color:var(--navy); line-height:1.1; margin-bottom:18px;
+}
+.hero h1 em { font-style:italic; color:var(--bordo); }
+.hero-sub {
+  font-size:12px; font-weight:600; letter-spacing:3px;
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom:36px;
+}
+.divider-peach {
+  width:48px; height:2px;
+  background: linear-gradient(90deg, var(--peach), var(--lavender));
+  margin:0 auto 36px;
+}
+.hero-tagline {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:20px; color:#3A2A2A; max-width:480px;
+  margin:0 auto; line-height:1.8;
+}
+
+/* SECCIONES */
+.section-label {
+  font-size:12px; font-weight:600; letter-spacing:3px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:14px;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,42px); font-weight:700;
+  color:var(--navy); margin-bottom:16px; line-height:1.2;
+}
+.section-desc {
+  font-size:16px; font-weight:400; color:var(--muted);
+  max-width:520px; margin:0 auto 60px; line-height:1.9;
+}
+
+/* TRIÁNGULO */
+.triangle-section {
+  background:var(--cream); padding:88px 40px; text-align:center;
+}
+
+.triangle-visual {
+  display:flex; justify-content:center; margin-bottom:64px;
+}
+.vertex-label { position:absolute; text-align:center; }
+.v-number {
+  display:inline-block; width:30px; height:30px; border-radius:50%;
+  font-size:12px; font-weight:600; line-height:30px; margin-bottom:7px;
+}
+.v-name {
+  font-size:12px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--navy); display:block;
+}
+.v-pain {
+  font-size:12px; font-weight:400; color:var(--muted); font-style:italic;
+  display:block; max-width:115px; margin:5px auto 0; line-height:1.6;
+}
+.vertex-top { top:-8px; left:50%; transform:translateX(-50%); }
+.vertex-bl  { bottom:-8px; left:-10px; text-align:left; }
+.vertex-br  { bottom:-8px; right:-10px; text-align:right; }
+.tri-center {
+  position:absolute; top:48%; left:50%;
+  transform:translate(-50%,-50%);
+  background:var(--white);
+  border:1.5px solid var(--peach);
+  border-radius:50%; width:74px; height:74px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.tri-center span {
+  font-size:9px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; color:var(--gold);
+  text-align:center; padding:0 6px; line-height:1.5;
+}
+
+.vertices-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:22px; max-width:880px; margin:0 auto;
+}
+@media(max-width:640px){ .vertices-grid{ grid-template-columns:1fr; } }
+.vertex-card { padding:30px 24px; text-align:left; border-radius:2px; }
+.vc-bar { height:3px; width:42px; margin-bottom:18px; }
+.vc-num {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  margin-bottom:10px; display:block;
+}
+.vc-title {
+  font-family:'Playfair Display',serif; font-size:19px;
+  font-weight:700; color:var(--navy); margin-bottom:12px; line-height:1.3;
+}
+.vc-pain {
+  font-size:14px; font-style:italic; color:var(--muted); line-height:1.65;
+  border-left:2px solid rgba(0,0,0,0.1); padding-left:10px; margin-bottom:14px;
+}
+.vc-solve { font-size:14px; font-weight:500; color:var(--mid); line-height:1.7; }
+
+/* PRINCIPIOS */
+.principles-section {
+  padding:88px 40px;
+  background: linear-gradient(135deg, #E0EBF5 0%, #E8E0F5 50%, #FAE8D8 100%);
+}
+.principles-inner { max-width:880px; margin:0 auto; }
+.principles-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:2px; margin-top:50px;
+  border:1px solid rgba(0,0,0,0.07);
+}
+@media(max-width:600px){ .principles-grid{ grid-template-columns:1fr; } }
+.principle-item {
+  padding:32px 28px;
+  background:rgba(255,255,255,0.6);
+  border-right:1px solid rgba(0,0,0,0.06);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:relative;
+}
+.principle-item:nth-child(even){ border-right:none; }
+.p-num {
+  font-size:32px; font-family:'Playfair Display',serif;
+  font-weight:700; color:rgba(184,130,10,0.2);
+  position:absolute; top:18px; right:20px; line-height:1;
+}
+.p-title {
+  font-size:12px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--bordo); margin-bottom:10px;
+}
+.p-text { font-size:15px; font-weight:400; color:var(--mid); line-height:1.8; }
+
+/* PROTOCOLOS */
+.protocols-section { background:var(--white); padding:88px 40px; }
+.protocols-inner { max-width:880px; margin:0 auto; text-align:center; }
+.protocols-timeline { margin-top:54px; position:relative; text-align:left; }
+.protocols-timeline::before {
+  content:''; position:absolute; left:27px; top:0; bottom:0; width:1px;
+  background: linear-gradient(to bottom, var(--peach), var(--lavender));
+}
+.protocol-step {
+  display:flex; gap:26px; margin-bottom:34px;
+  align-items:flex-start; position:relative;
+}
+.ps-dot {
+  width:54px; height:54px; border-radius:50%;
+  border:1.5px solid var(--peach);
+  background:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; position:relative; z-index:1;
+}
+.ps-dot span {
+  font-family:'Playfair Display',serif; font-size:20px;
+  font-weight:700; color:var(--bordo);
+}
+.ps-content { padding-top:12px; }
+.ps-title {
+  font-size:13px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--navy); margin-bottom:7px;
+}
+.ps-desc {
+  font-size:15px; font-weight:400; color:var(--muted);
+  line-height:1.8; font-style:italic;
+}
+
+/* VALORES */
+.values-section {
+  padding:88px 40px;
+  background: linear-gradient(160deg, var(--sky-lt) 0%, var(--lav-lt) 50%, var(--peach-lt) 100%);
+}
+.values-inner { max-width:880px; margin:0 auto; text-align:center; }
+.values-chips { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:50px; }
+.value-chip {
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(184,130,10,0.4);
+  padding:13px 24px;
+  font-size:12px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--navy);
+  position:relative;
+}
+.value-chip::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:3px; background:var(--bordo); opacity:0.6;
+}
+
+/* CTA */
+.cta-section {
+  padding:88px 40px; text-align:center; position:relative; overflow:hidden;
+  background: linear-gradient(160deg, #FAE8D8 0%, #E8E0F5 60%, #D4E8F5 100%);
+}
+.cta-section .section-title { color:var(--navy); }
+.cta-tagline {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:21px; color:#4A3020; margin-bottom:44px;
+  position:relative; z-index:1; line-height:1.7;
+}
+.cta-btn {
+  display:inline-block; background:transparent;
+  border:2px solid var(--bordo); color:var(--bordo);
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:17px 44px; cursor:pointer;
+  transition:all 0.3s; position:relative; z-index:1;
+  text-decoration:none;
+}
+.cta-btn:hover { background:var(--bordo); color:var(--white); }
+.cta-whatsapp {
+  display:inline-flex; align-items:center; gap:10px;
+  margin-left:16px;
+  background:transparent;
+  border:2px solid #25D366; color:#1A8A44;
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:17px 32px; cursor:pointer;
+  transition:all 0.3s; position:relative; z-index:1;
+  text-decoration:none;
+}
+.cta-whatsapp:hover { background:#25D366; color:var(--white); }
+.cta-whatsapp svg { width:18px; height:18px; fill:currentColor; }
+.cta-footer {
+  margin-top:44px; font-size:13px; color:#7A6A5A;
+  letter-spacing:1px; position:relative; z-index:1;
+  line-height:1.7;
+}
+.cta-footer strong { color:#4A3A2A; font-weight:600; }
+
+/* BRAND */
+.brand-footer { background:var(--navy); padding:32px 40px; text-align:center; }
+.brand-footer .brand-name {
+  font-family:'Playfair Display',serif; font-size:20px;
+  color:var(--white); margin-bottom:6px;
+}
+.brand-footer .brand-tag {
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--peach); font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/5493795084830" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Método · María del Carmen Ruiz Díaz</p>
+  <h1>El <em>Triángulo</em><br>Potenciador</h1>
+  <p class="hero-sub">Inteligencia con Propósito</p>
+  <div class="divider-peach"></div>
+  <p class="hero-tagline">"La tecnología potencia,<br>las personas transforman."</p>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- TRIÁNGULO VISUAL -->
+<section class="triangle-section">
+  <p class="section-label">El método</p>
+  <h2 class="section-title">Tres dimensiones.<br>Un sistema integrado.</h2>
+  <p class="section-desc">La transformación profesional real ocurre cuando las tres dimensiones trabajan juntas. Separadas, producen resultados parciales. Integradas, generan un cambio que dura.</p>
+
+  <div class="triangle-visual">
+    <div style="position:relative;width:340px;height:340px;">
+      <svg viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:40px;left:0;width:340px;height:260px;">
+        <polygon points="170,20 30,260 310,260" fill="rgba(168,152,200,0.1)" stroke="#B8820A" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <circle cx="170" cy="20" r="7" fill="#E8A87C"/>
+        <circle cx="30" cy="260" r="7" fill="#A898C8"/>
+        <circle cx="310" cy="260" r="7" fill="#7AAEC8"/>
+      </svg>
+      <div class="vertex-label vertex-top">
+        <div class="v-number" style="background:var(--peach-lt);color:var(--bordo);">1</div>
+        <span class="v-name">IA</span>
+        <span class="v-pain">"No me alcanza<br>el tiempo"</span>
+      </div>
+      <div class="vertex-label vertex-bl">
+        <div class="v-number" style="background:var(--lav-lt);color:#5A4A7A;">2</div>
+        <span class="v-name">Int. Emocional</span>
+        <span class="v-pain">"Algo me frena"</span>
+      </div>
+      <div class="vertex-label vertex-br">
+        <div class="v-number" style="background:var(--sky-lt);color:#1A4A6A;">3</div>
+        <span class="v-name">Comunicación</span>
+        <span class="v-pain">"No sé cómo<br>comunicarlo"</span>
+      </div>
+      <div class="tri-center" style="top:47%;left:50%;">
+        <span>Propósito</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vertices-grid">
+    <div class="vertex-card" style="background:var(--peach-lt);">
+      <div class="vc-bar" style="background:var(--peach);"></div>
+      <span class="vc-num" style="color:var(--bordo);">Vértice 01</span>
+      <h3 class="vc-title">Inteligencia<br>Artificial</h3>
+      <p class="vc-pain">"Trabajo todo el día y no me alcanza el tiempo."</p>
+      <p class="vc-solve">Libera tiempo y capacidad cognitiva para pensar, crear y liderar.</p>
+    </div>
+    <div class="vertex-card" style="background:var(--lav-lt);">
+      <div class="vc-bar" style="background:var(--lavender);"></div>
+      <span class="vc-num" style="color:#5A4A7A;">Vértice 02</span>
+      <h3 class="vc-title">Inteligencia<br>Emocional</h3>
+      <p class="vc-pain">"Sé que debería usarla pero algo me frena."</p>
+      <p class="vc-solve">Transforma el miedo en curiosidad y la resistencia en acción.</p>
+    </div>
+    <div class="vertex-card" style="background:var(--sky-lt);">
+      <div class="vc-bar" style="background:var(--sky);"></div>
+      <span class="vc-num" style="color:#1A4A6A;">Vértice 03</span>
+      <h3 class="vc-title">Comunicación<br>Estratégica</h3>
+      <p class="vc-pain">"Soy buena en lo que hago pero no sé cómo comunicarlo."</p>
+      <p class="vc-solve">Convierte la transformación interna en influencia visible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPIOS -->
+<section class="principles-section">
+  <div class="principles-inner">
+    <p class="section-label" style="text-align:center;">Fundamentos</p>
+    <h2 class="section-title" style="text-align:center;">Los principios<br>del método</h2>
+    <p class="section-desc" style="text-align:center;">Siete principios que guían cada intervención y garantizan coherencia, autenticidad y resultados reales.</p>
+    <div class="principles-grid">
+      <div class="principle-item">
+        <span class="p-num">01</span>
+        <p class="p-title">La transformación es siempre humana</p>
+        <p class="p-text">La IA acelera el camino. La persona lo recorre.</p>
+      </div>
+      <div class="principle-item">
+        <span class="p-num">02</span>
+        <p class="p-title">El punto de partida es el dolor real</p>
+        <p class="p-text">El cliente compra transformación, no herramientas.</p>
+      </div>
+      <div class="principle-item">
+        <span class="p-num">03</span>
+        <p class="p-title">Los tres vértices se necesitan</p>
+        <p class="p-text">Solo integrados producen un cambio sostenible.</p>
+      </div>
+      <div class="principle-item">
+        <span class="p-num">04</span>
+        <p class="p-title">Acompañar respeta la autonomía</p>
+        <p class="p-text">El cliente es el protagonista de su propia transformación.</p>
+      </div>
+      <div class="principle-item">
+        <span class="p-num">05</span>
+        <p class="p-title">La ética es no negociable</p>
+        <p class="p-text">El juicio humano es el guardián de la reputación.</p>
+      </div>
+      <div class="principle-item">
+        <span class="p-num">06</span>
+        <p class="p-title">Desde la experiencia vivida</p>
+        <p class="p-text">Más de 25 años de práctica antes de ser sistematizado.</p>
+      </div>
+      <div class="principle-item" style="border-bottom:none;">
+        <span class="p-num">07</span>
+        <p class="p-title">Escalabilidad sin perder calidez</p>
+        <p class="p-text">La tecnología escala. La calidez permanece.</p>
+      </div>
+      <div class="principle-item" style="border-bottom:none;border-right:none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOLOS -->
+<section class="protocols-section">
+  <div class="protocols-inner">
+    <p class="section-label">Cómo trabajo</p>
+    <h2 class="section-title">Los protocolos<br>de abordaje</h2>
+    <p class="section-desc">Un recorrido estructurado que garantiza coherencia entre el método y cada intervención concreta.</p>
+    <div class="protocols-timeline">
+      <div class="protocol-step">
+        <div class="ps-dot"><span>1</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Primera consulta</p>
+          <p class="ps-desc">No llego con la solución preparada. Llego con las preguntas correctas.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="ps-dot" style="border-color:var(--lavender);"><span>2</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Diseño de intervención</p>
+          <p class="ps-desc">Siempre proponer el servicio de menor fricción posible como primer paso.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="ps-dot" style="border-color:var(--sky);"><span>3</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Desarrollo de la intervención</p>
+          <p class="ps-desc">70% práctica — 30% conceptual. Siempre con casos reales.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="ps-dot" style="border-color:var(--peach);"><span>4</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Seguimiento post-intervención</p>
+          <p class="ps-desc">El seguimiento no es una cortesía. Es parte del método.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="ps-dot" style="border-color:var(--lavender);"><span>5</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Comunicación de marca</p>
+          <p class="ps-desc">Coherencia total entre el método y la forma en que se comunica.</p>
+        </div>
+      </div>
+      <div class="protocol-step" style="margin-bottom:0;">
+        <div class="ps-dot" style="border-color:var(--sky);"><span>6</span></div>
+        <div class="ps-content">
+          <p class="ps-title">Evaluación y mejora continua</p>
+          <p class="ps-desc">El método se actualiza con la realidad. Siempre basado en evidencia real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="values-section">
+  <div class="values-inner">
+    <p class="section-label">Lo que nos define</p>
+    <h2 class="section-title">Valores fundamentales</h2>
+    <p class="section-desc">Seis valores que operan en cada intervención, cada contenido y cada relación con el cliente.</p>
+    <div class="values-chips">
+      <div class="value-chip">Autenticidad</div>
+      <div class="value-chip">Responsabilidad</div>
+      <div class="value-chip">Calidez</div>
+      <div class="value-chip">Propósito</div>
+      <div class="value-chip">Autonomía del cliente</div>
+      <div class="value-chip">Diálogo</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-label">El diferencial</p>
+  <h2 class="section-title">Océano azul<br>en el NEA</h2>
+  <p class="cta-tagline">Tecnología · Emoción · Comunicación<br>integradas en un solo método.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;">
+    <a href="https://mdelcruizdiaz.com" class="cta-btn">Quiero empezar</a>
+    <a href="https://wa.me/5493795084830" target="_blank" class="cta-whatsapp">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribime
+    </a>
+  </div>
+  <p class="cta-footer" style="margin-top:44px;">
+    <strong>María del Carmen Ruiz Díaz</strong><br>
+    Corrientes, Argentina · mdelcruizdiaz.com<br>
+    #InteligenciaConPropósito
+  </p>
+</section>
+
+<!-- BRAND FOOTER -->
+<div class="brand-footer">
+  <p class="brand-name">Inteligencia con Propósito</p>
+  <p class="brand-tag">mdelcruizdiaz.com</p>
+</div>
+
+</body>
+</html>
